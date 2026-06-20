@@ -1,0 +1,6 @@
+INSERT INTO payment (payment_id, prenotation_id, amount, status, paid_at, created_at, updated_at)
+VALUES
+(1, 2001, 90.00, 'PENDING', NULL, TIMESTAMP '2027-01-13 10:00:00', TIMESTAMP '2027-01-13 10:00:00'),
+(2, 2002, 90.00, 'PAID', TIMESTAMP '2027-01-10 10:00:00', TIMESTAMP '2027-01-10 10:00:00', TIMESTAMP '2027-01-10 10:00:00');
+
+ALTER TABLE payment ALTER COLUMN payment_id RESTART WITH 3;

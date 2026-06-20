@@ -1,0 +1,31 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: medcare-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - medcare_mongo_data:/data/db
+
+  mailhog:
+    image: mailhog/mailhog
+    container_name: medcare-mailhog
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: medcare-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      # Credenziale solo per demo locale; può essere sovrascritta con variabile d'ambiente.
+      SA_PASSWORD: "${MSSQL_SA_PASSWORD:-ChangeMeLocalDemo2025!}"
+    ports:
+      - "1433:1433"
+    volumes:
+      - medcare_sql_data:/var/opt/mssql
+
+volumes:
+  medcare_mongo_data:
+  medcare_sql_data:
